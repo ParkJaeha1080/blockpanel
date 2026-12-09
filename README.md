@@ -39,6 +39,37 @@ Bedrock 플레이어가 Java Edition 계정 없이 접속하도록 하려면 Flo
 
 공식 안내: https://geysermc.org/wiki/geyser/setup/
 
+
+## Android Termux (Galaxy Note20 Ultra 등)
+
+이 프로젝트는 Termux에서 Node.js로 실행할 수 있습니다. Minecraft 서버와 패널을 같은 Android 기기에서 실행하는 구성입니다.
+
+1. Termux에서 패키지를 갱신하고 Node.js, Java 21, Git을 설치합니다.
+   ```bash
+   pkg update && pkg upgrade -y
+   pkg install nodejs-lts openjdk-21 git -y
+   ```
+2. 저장소를 내려받고 의존성을 설치합니다.
+   ```bash
+   git clone https://github.com/ParkJaeha1080/blockpanel.git
+   cd blockpanel
+   npm install
+   cp .env.example .env
+   ```
+3. `.env`를 편집해 관리자 비밀번호 해시, 세션 비밀키, 서버 경로를 설정합니다. Paper JAR은 `MC_SERVER_DIR`에 둡니다.
+4. Geyser-Spigot 플러그인 JAR은 Paper 서버 폴더의 `plugins/`에 넣고 Paper를 한 번 실행해 설정 파일을 생성한 다음, `plugins/Geyser-Spigot/config.yml`에서 Bedrock 포트를 `19132`로 맞춥니다.
+5. 패널을 실행합니다.
+   ```bash
+   npm start
+   ```
+   같은 폰의 브라우저에서 `http://127.0.0.1:3000`으로 접속합니다.
+
+다른 기기에서 같은 Wi-Fi로 패널을 열어야 할 때만 `.env`의 `HOST=0.0.0.0`으로 바꾸고, Note20 Ultra의 사설 IP 주소와 3000 포트를 사용합니다. 이 설정은 같은 로컬 네트워크에 패널을 공개하므로 신뢰하는 네트워크에서만 사용하세요. 인터넷에 패널 포트 3000을 직접 포워딩하지 마세요.
+
+Android는 백그라운드 프로세스를 종료하거나 절전 상태로 만들 수 있습니다. Termux의 배터리 사용을 제한하지 않도록 설정하고, 서버 운영 중에는 기기 발열과 배터리 상태를 확인하세요. 장시간 운영 안정성은 전용 서버보다 낮을 수 있습니다.
+
+**중요:** Geyser는 Paper의 플러그인으로 실행되므로 별도의 Bedrock Dedicated Server 실행 파일이 필요하지 않습니다. DuckDNS는 도메인과 IP를 연결할 뿐이며, 외부 Bedrock 접속에는 공유기에서 Geyser 포트의 TCP/UDP 전달이 별도로 필요합니다.
+
 ## DuckDNS
 `.env`에 `DUCKDNS_DOMAIN`(서브도메인만)과 `DUCKDNS_TOKEN`을 설정합니다. DuckDNS는 DNS 갱신만 담당하며 포트 포워딩과 HTTPS를 대신 설정하지 않습니다. 외부 공개는 HTTPS 리버스 프록시를 권장하며 패널 포트 3000을 인터넷에 직접 노출하지 마세요.
 
